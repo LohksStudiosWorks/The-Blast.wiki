@@ -1,0 +1,1 @@
+Hello and welcome to the LSW wiki! This is the game's Wiki and the LSW library wiki at the same time!

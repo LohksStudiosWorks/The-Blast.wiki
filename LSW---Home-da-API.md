@@ -2,12 +2,17 @@
 
 *Você entrou na home da "engine" LSW!*
 
+---
+### ***Os dados aqui são principalmente da versão que está pra sair em breve, a V4.1. Alguns recursos podem não estar presentes ou com nomes e funções diferentes na versão atual.***
+---
 #### Características:
 * *A base foi criada em cima da biblioteca gráfica Allegro, atualmente nas 5.x*
 * *99.9% do código foi criado por mim. Toda a fonte (menos arquivos que contenham dados exclusivos do jogo) está disponível neste repositório. Ele funciona apenas com Visual Studio com C++17 (MinGW talvez não entenda alguns atalhos ou meios de segurança do Visual Studio, ou até mesmo pode não importar algumas propriedades do projeto e falhar)*
 * *Você pode usar esta biblioteca (LSW) em qualquer projeto que queira, desde que referencie algum link a mim ou ao projeto de onde pegou.*
 * *Não garanto que o código sempre tenha o mesmo formato. Updates podem mudar ligeiramente o formato de algumas funções ou totalmente, dependendo do que eu imaginar para o futuro da biblioteca.*
 * *O projeto The Blast e o LSW são separados, então a versão dos dois é diferente.*
+
+---
 
 #### O que você encontra na biblioteca:
 * **Abort**: é a classe de "saída" da biblioteca se algo der errado. Se acontecer algum erro, o throw provavelmente vai ser de um Abort::Abort.
@@ -21,4 +26,17 @@
 * **BubblesFX**: isso é uma Sprite automatizada para desenhar bolas na tela, um efeito interessante usado pelo jogo.
 * **LiningFX**: isso é uma Sprite automatizada para desenhar linhas com um centro no meio da tela, outro efeito usado pelo jogo.
 * **SHA256**: importado [desse site](http://www.zedwood.com/article/cpp-sha256-function) e modificado levemente por mim, essa é a ferramenta para gerar hashs e verificar a versão do jogo e do que tiver ao redor do jogo.
-
+* **Logger**: esse é o registro geral. Defina o caminho e ele vai registrar tudo semelhante a um std::cout. Suporta cores na V4.1 e suporta enviar para queues do Allegro (EVENT_QUEUE).
+* **Button**: uma *Sprite* + *Text* + ajustado já para funcionar como um botão.
+* **Slider**: um *Button*, só que em formato de "barra de volume". Contém duas *Sprites* e um *Text*.
+* **connection_core**: a base para comunicações por SOCKETS.
+* **connection_each**: uma base em cima de SOCKETs que permite mandar e receber qualquer tipo de dado entre o cliente e o servidor. Este é no caso o cliente. Roda em cima do connection_core.
+* **connection_host**: uma base em cima de SOCKETs que permite mandar e receber qualquer tipo de dado entre o cliente e o servidor. Este é no caso o servidor. Ele tem 0 ou mais *connection_each* dentro para comunicar com os clientes. Roda em cima do connection_core.
+* **Launch**: uma base para iniciar outros apps ao lado do seu. Útil, por exemplo, para o addon do Discord que depende de DLL e por isso foi por fora do projeto The Blast.
+* **Mixer**: o controle geral de volume e som.
+* **Track**: cada faixa de música. Efeitos de som, músicas de fundo e muito mais são Tracks.
+* **Database**: o lugar certo para carregar configurações ou compartilhar dados ao redor do programa. É usado para configurações do jogo, debug, comunicação entre threads e dados do *Text*.
+* **Display**: o controle de tela com funções de print e efeitos de tela globais.
+* **SuperMap**: um incrível template criado por mim semelhante ao std::map, só que muito mais flexível.
+* **SmartTimer**: um incrível template criado por mim usado bastante por threads para múltiplos controles de tempo e eventos de tempo.
+* **ResourceOf**: um template incrível criado por mim para controle do que você imaginar em qualquer lugar do código.

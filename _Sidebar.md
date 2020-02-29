@@ -3,7 +3,7 @@
     <ul>
       <li><a href="https://github.com/Lohkdesgds/The-Blast/wiki/LSW::v4::Abort">Abort</a></li>
       <li>Core</li>
-      <li>Download</li>
+      <li><a href="https://github.com/Lohkdesgds/The-Blast/wiki/LSW::v4::Download">Download</a></li>
       <li>Camera</li>
       <li>Presence</li>
       <li>Sprite</li>

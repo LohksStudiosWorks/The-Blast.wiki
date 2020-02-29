@@ -38,5 +38,5 @@
 * **Database**: o lugar certo para carregar configurações ou compartilhar dados ao redor do programa. É usado para configurações do jogo, debug, comunicação entre threads e dados do *Text*.
 * **Display**: o controle de tela com funções de print e efeitos de tela globais.
 * **[SuperMap](https://github.com/Lohkdesgds/The-Blast/wiki/LSW::v4::SuperMap)**: um incrível template criado por mim semelhante ao std::map, só que muito mais flexível.
-* **SmartTimer**: um incrível template criado por mim usado bastante por threads para múltiplos controles de tempo e eventos de tempo.
+* **[SmartTimer](https://github.com/Lohkdesgds/The-Blast/wiki/LSW::v4::SmartTimer)**: um incrível template criado por mim usado bastante por threads para múltiplos controles de tempo e eventos de tempo.
 * **ResourceOf**: um template incrível criado por mim para controle do que você imaginar em qualquer lugar do código.

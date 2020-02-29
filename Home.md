@@ -6,4 +6,5 @@
 * Você pode navegar pelas laterais pelos links!
 * Qualquer dúvida envie no grupo do [Discord](https://discord.gg/a5GGgBt). Sim, o grupo não é exclusivo disso, mas estou lá e podemos conversar sobre essas coisas por lá sem problemas.
 
-### [Início da Wiki para LSW (Biblioteca)](https://github.com/Lohkdesgds/The-Blast/wiki/LSW:-Biblioteca "LSW: Biblioteca")
+### \> [Início da Wiki para LSW (Biblioteca)](https://github.com/Lohkdesgds/The-Blast/wiki/LSW:-Biblioteca "LSW: Biblioteca")
+### \> [Início da Wiki para The Blast (Jogo)](# "ainda indisponível :(")

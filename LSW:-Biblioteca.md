@@ -29,7 +29,7 @@
 * **[Logger](https://github.com/Lohkdesgds/The-Blast/wiki/LSW::v4::Logger)**: esse é o registro geral. Defina o caminho e ele vai registrar tudo semelhante a um std::cout. Suporta cores na V4.1 e suporta enviar para queues do Allegro (EVENT_QUEUE).
 * **Button**: uma *Sprite* + *Text* + ajustado já para funcionar como um botão.
 * **Slider**: um *Button*, só que em formato de "barra de volume". Contém duas *Sprites* e um *Text*.
-* **connection_core**: a base para comunicações por SOCKETS.
+* **connection_core**: a base para comunicações por SOCKETs.
 * **connection_each**: uma base em cima de SOCKETs que permite mandar e receber qualquer tipo de dado entre o cliente e o servidor. Este é no caso o cliente. Roda em cima do connection_core.
 * **connection_host**: uma base em cima de SOCKETs que permite mandar e receber qualquer tipo de dado entre o cliente e o servidor. Este é no caso o servidor. Ele tem 0 ou mais *connection_each* dentro para comunicar com os clientes. Roda em cima do connection_core.
 * **Launch**: uma base para iniciar outros apps ao lado do seu. Útil, por exemplo, para o addon do Discord que depende de DLL e por isso foi por fora do projeto The Blast.

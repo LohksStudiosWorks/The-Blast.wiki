@@ -80,7 +80,7 @@ for (short u = 0; u < 16; u++) {
 }
 ```
 
-*Nesse exemplo é possível ver como é a estrutura do Logger. Normalmente você vai chamá-lo com `L::SLF` ou `L::SL` (se quiser salvar no arquivo ou só mostrar na tela / enviar evento, respectivamente), depois `fsr` para registrar de onde está vindo o texto (opcional, bom para debug e registro) e em seguida tudo que quiser, seja um texto, número ou talvez algo mais complexo. No final você usa o final correspondente: se usou `L::SLF`, use `L::ELF` para "fechar" o arquivo (não fecha literalmente, mas fecha o ciclo), senão, se usou `L::SL`, use L::EL`.*
+*Nesse exemplo é possível ver como é a estrutura do Logger. Normalmente você vai chamá-lo com `L::SLF` ou `L::SL` (se quiser salvar no arquivo ou só mostrar na tela / enviar evento, respectivamente), depois `fsr` para registrar de onde está vindo o texto (opcional, bom para debug e registro) e em seguida tudo que quiser, seja um texto, número ou talvez algo mais complexo. No final você usa o final correspondente: se usou `L::SLF`, use `L::ELF` para "fechar" o arquivo (não fecha literalmente, mas fecha o ciclo), senão, se usou `L::SL`, use `L::EL`.*
 
 ---
 

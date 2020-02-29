@@ -1,7 +1,7 @@
 <ul>
   <li><a href="https://github.com/Lohkdesgds/The-Blast/wiki/LSW:-Biblioteca">LSW: A biblioteca</a></li>
     <ul>
-      <li>Abort</li>
+      <li><a href="https://github.com/Lohkdesgds/The-Blast/wiki/LSW::v4::Abort">_Abort_</a></li>
       <li>Core</li>
       <li>Download</li>
       <li>Camera</li>

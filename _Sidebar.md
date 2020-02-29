@@ -12,7 +12,7 @@
       <li>BubblesFX</li>
       <li>LiningFX</li>
       <li><a href="https://github.com/Lohkdesgds/The-Blast/wiki/LSW::v4::SHA256">SHA256</a></li>
-      <li>Logger</li>
+      <li><a href="https://github.com/Lohkdesgds/The-Blast/wiki/LSW::v4::Logger">Logger</a></li>
       <li>Button</li>
       <li>Slider</li>
       <li>connection_core</li>

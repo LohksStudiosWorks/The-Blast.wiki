@@ -21,7 +21,7 @@ Logger logg;
 logg.init("log.log");
 ALLEGRO_DISPLAY* display = al_create_display(640, 480); // em algum momento talvez você tenha uma tela
 
-SmartTimer<10, 30, 1, 5> mytimer;
+SmartTimer<10, 30, 1, 5> mytimer; // cria timers 1/10 seg, 1/30 seg, 1/1 seg e 1/5 seg
 mytimer.insert(al_get_display_event_source(display)); // registra eventos de tela no mytimer
 mytimer.insert(logg.getEvent()); // registra eventos do Logger, por exemplo
 

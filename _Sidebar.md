@@ -11,7 +11,7 @@
       <li>Text</li>
       <li>BubblesFX</li>
       <li>LiningFX</li>
-      <li>SHA256</li>
+      <li><a href="https://github.com/Lohkdesgds/The-Blast/wiki/LSW::v4::SHA256">SHA256</a></li>
       <li>Logger</li>
       <li>Button</li>
       <li>Slider</li>

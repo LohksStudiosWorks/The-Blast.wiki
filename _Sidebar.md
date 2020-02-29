@@ -1,5 +1,5 @@
 <ul>
-  <li><a href="https://github.com/Lohkdesgds/The-Blast/wiki/LSW:-Biblioteca">LSW: A biblioteca</a></li>
+  <li><a href="https://github.com/Lohkdesgds/The-Blast/wiki/LSW:-Biblioteca">LSW: Core</a></li>
     <ul>
       <li><a href="https://github.com/Lohkdesgds/The-Blast/wiki/LSW::v4::Abort">Abort</a></li>
       <li>Core</li>

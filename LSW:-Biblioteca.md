@@ -15,7 +15,7 @@
 ---
 
 #### O que você encontra na biblioteca:
-* **Abort**: é a classe de "saída" da biblioteca se algo der errado. Se acontecer algum erro, o throw provavelmente vai ser de um Abort::Abort.
+* **[Abort](https://github.com/Lohkdesgds/The-Blast/wiki/LSW::v4::Abort)**: é a classe de "saída" da biblioteca se algo der errado. Se acontecer algum erro, o throw provavelmente vai ser de um Abort::Abort.
 * **Core**: é o coração do sistema. Esse cara controla eventos, entradas do usuário, funções com tempo, colisões, atualização de tela e por aí vai.
 * **Download**: é uma ferramenta que pode ser usada se quiser baixar de um site algum ZIP ou outro arquivo. Ele funciona em cima da API do Windows com WinInet, então provavelmente vai ser a mesma base para sempre.
 * **Camera**: com isso você consegue facilmente manipular o campo de visão do jogo. Ela permite que a base da tela seja na proporção que você quiser (por exemplo, o normal é de -1 a 1 em ambos os eixos) transformada como quiser diretamente da API gráfica.

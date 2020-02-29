@@ -17,7 +17,7 @@
 #### O que você encontra na biblioteca:
 * **[Abort](https://github.com/Lohkdesgds/The-Blast/wiki/LSW::v4::Abort)**: é a classe de "saída" da biblioteca se algo der errado. Se acontecer algum erro, o throw provavelmente vai ser de um Abort::Abort.
 * **Core**: é o coração do sistema. Esse cara controla eventos, entradas do usuário, funções com tempo, colisões, atualização de tela e por aí vai.
-* **Download**: é uma ferramenta que pode ser usada se quiser baixar de um site algum ZIP ou outro arquivo. Ele funciona em cima da API do Windows com WinInet, então provavelmente vai ser a mesma base para sempre.
+* **[Download](https://github.com/Lohkdesgds/The-Blast/wiki/LSW::v4::Download)**: é uma ferramenta que pode ser usada se quiser baixar de um site algum ZIP ou outro arquivo. Ele funciona em cima da API do Windows com WinInet, então provavelmente vai ser a mesma base para sempre.
 * **Camera**: com isso você consegue facilmente manipular o campo de visão do jogo. Ela permite que a base da tela seja na proporção que você quiser (por exemplo, o normal é de -1 a 1 em ambos os eixos) transformada como quiser diretamente da API gráfica.
 * **Presence**: esse é um objeto na tela. Não foi planejado para ser usado por conta própria. É a base para muitos outros "objetos" na tela, como Sprites e Texts.
 * **Sprite**: é uma base para imagens, com limites para colisão, múltiplas texturas (ou não, ou talvez nenhuma) e outras ferramentas. Se quer mostrar uma imagem na tela, coloque dentro de uma Sprite. É baseado no Presence.
@@ -25,8 +25,8 @@
 * **Text**: a ferramenta de texto na tela. Ela contém *%tags%* para mostrar dados globais ou vinculados a ela. É baseada no Presence.
 * **BubblesFX**: isso é uma Sprite automatizada para desenhar bolas na tela, um efeito interessante usado pelo jogo.
 * **LiningFX**: isso é uma Sprite automatizada para desenhar linhas com um centro no meio da tela, outro efeito usado pelo jogo.
-* **SHA256**: importado [desse site](http://www.zedwood.com/article/cpp-sha256-function) e modificado levemente por mim, essa é a ferramenta para gerar hashs e verificar a versão do jogo e do que tiver ao redor do jogo.
-* **Logger**: esse é o registro geral. Defina o caminho e ele vai registrar tudo semelhante a um std::cout. Suporta cores na V4.1 e suporta enviar para queues do Allegro (EVENT_QUEUE).
+* **[SHA256](https://github.com/Lohkdesgds/The-Blast/wiki/LSW::v4::SHA256)**: importado [desse site](http://www.zedwood.com/article/cpp-sha256-function) e modificado levemente por mim, essa é a ferramenta para gerar hashs e verificar a versão do jogo e do que tiver ao redor do jogo.
+* **[Logger](https://github.com/Lohkdesgds/The-Blast/wiki/LSW::v4::Logger)**: esse é o registro geral. Defina o caminho e ele vai registrar tudo semelhante a um std::cout. Suporta cores na V4.1 e suporta enviar para queues do Allegro (EVENT_QUEUE).
 * **Button**: uma *Sprite* + *Text* + ajustado já para funcionar como um botão.
 * **Slider**: um *Button*, só que em formato de "barra de volume". Contém duas *Sprites* e um *Text*.
 * **connection_core**: a base para comunicações por SOCKETS.
@@ -37,6 +37,6 @@
 * **Track**: cada faixa de música. Efeitos de som, músicas de fundo e muito mais são Tracks.
 * **Database**: o lugar certo para carregar configurações ou compartilhar dados ao redor do programa. É usado para configurações do jogo, debug, comunicação entre threads e dados do *Text*.
 * **Display**: o controle de tela com funções de print e efeitos de tela globais.
-* **SuperMap**: um incrível template criado por mim semelhante ao std::map, só que muito mais flexível.
+* **[SuperMap](https://github.com/Lohkdesgds/The-Blast/wiki/LSW::v4::SuperMap)**: um incrível template criado por mim semelhante ao std::map, só que muito mais flexível.
 * **SmartTimer**: um incrível template criado por mim usado bastante por threads para múltiplos controles de tempo e eventos de tempo.
 * **ResourceOf**: um template incrível criado por mim para controle do que você imaginar em qualquer lugar do código.

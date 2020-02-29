@@ -1,4 +1,4 @@
-## LSW v4
+## Versão da wiki: LSW v4.1
 
 *Você entrou na home da "engine" LSW!*
 

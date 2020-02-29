@@ -23,7 +23,7 @@
       <li>Track</li>
       <li>Database</li>
       <li>Display</li>
-      <li>SuperMap</li>
+      <li><a href="https://github.com/Lohkdesgds/The-Blast/wiki/LSW::v4::SuperMap">SuperMap</a></li>
       <li>SmartTimer</li>
       <li>ResourceOf</li>
       <li>Shared</li>

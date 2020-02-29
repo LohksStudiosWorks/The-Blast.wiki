@@ -1,7 +1,7 @@
 ## [LSW::v4](https://github.com/Lohkdesgds/The-Blast/wiki/LSW:-Biblioteca)::Logger
 ---
 * Arquivo: `"Logger/logger.h"`
-* Tipo: `dependente`
+* Tipo: `semi-dependente`
   - _Abort_
   - _Shared_
 ---

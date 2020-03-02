@@ -26,7 +26,7 @@
       <li><a href="https://github.com/Lohkdesgds/The-Blast/wiki/LSW::v4::SuperMap">SuperMap</a></li>
       <li><a href="https://github.com/Lohkdesgds/The-Blast/wiki/LSW::v4::SmartTimer">SmartTimer</a></li>
       <li>ResourceOf</li>
-      <li>CustomThread</li>
+      <li><a href="https://github.com/Lohkdesgds/The-Blast/wiki/LSW::v4::CustomThread">CustomThread</a></li>
       <li>Shared</li>
     </ul>
   </li>

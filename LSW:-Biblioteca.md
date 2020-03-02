@@ -40,4 +40,4 @@
 * **[SuperMap](https://github.com/Lohkdesgds/The-Blast/wiki/LSW::v4::SuperMap)**: um incrível template criado por mim semelhante ao std::map, só que muito mais flexível.
 * **[SmartTimer](https://github.com/Lohkdesgds/The-Blast/wiki/LSW::v4::SmartTimer)**: um incrível template criado por mim usado bastante por threads para múltiplos controles de tempo e eventos de tempo.
 * **ResourceOf**: um template incrível criado por mim para controle do que você imaginar em qualquer lugar do código.
-* **[CustomThread](https://github.com/Lohkdesgds/The-Blast/wiki/LSW::v4::CustomThread)**: uma base para suas threads flexível em cima de `lambdas` (é possível rodar em cima do `std::thread` ou `ALLEGRO_THREAD`)*
+* **[CustomThread](https://github.com/Lohkdesgds/The-Blast/wiki/LSW::v4::CustomThread)**: uma base para suas threads flexível em cima de `lambdas` (é possível rodar em cima do `std::thread` ou `ALLEGRO_THREAD`).

@@ -29,6 +29,7 @@ Dependências | `Abort`
 
 ```cpp
 void CustomThread::CustomThread(const std::function<T(std::function<bool(void)>)>);
+void CustomThread::setFunc(const std::function<T(std::function<bool(void)>)>);
 void CustomThread::start();
 void CustomThread::stop();
 void CustomThread::join();
@@ -37,6 +38,7 @@ T CustomThread::result();
 ```
 
 * ***CustomThread(...)**: (construtor) prepara uma thread com o `lambda` (função) que você definiu. OBS: seu `lambda` precisa receber um `lambda` que te retorna verdadeiro se o seu loop deve continuar rodando, ou seja, faça seu `while` em cima do `std::function<bool(void)>` que é passado para seu `lambda`.*
+* ***setFunc(...)**: igual ao construtor acima.*
 * ***start()**: inicia a thread que acabou de definir.*
 * ***stop()**: avisa a thread (pelo `lambda`) que deve terminar.*
 * ***join()**: espera a thread terminar e desfaz a thread.*

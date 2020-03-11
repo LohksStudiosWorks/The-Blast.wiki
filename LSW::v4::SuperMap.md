@@ -5,57 +5,193 @@
   - _Abort_
 ---
 
-*SuperMap é um dos grandes templates criados por mim para diversos recursos customizáveis da biblioteca. SuperMap é um Super `std::map`, criado para você poder ter várias keys para o mesmo valor, útil para, por exemplo, o `Database`, porque assim você consegue acessar a mesma coisa com keys diferentes (um texto ou um valor inteiro de um enum por exemplo).*
+#### O que é?
 
-*Primeiramente foi planejado um DoubleMap, um valor com duas keys, para poder ter um valor com uma key sendo string e outra sendo do enum. Isso é útil para arquivos de save em que você quer ter uma key do tipo enum que você tem no projeto e outra key sendo a string do arquivo em si. Ambas pegam o mesmo valor, no mesmo lugar, então facilita bastante a vida. Com isso foi criado o SuperMap, infinitas keys para o mesmo valor, o que possibilitou diversas novas coisas no projeto. Eu odeio me limitar, então assim posso ter infinitas keys, desde que elas sejam de tipos diferentes (essa é a única limitação).*
-
----
-
-#### Como funciona:
-
-*Foram criadas duas classes: `SuperMap` e `SuperPair`.*
-* *A `SuperPair` é cada um dos "pairs", que na verdade nem devia se chamar assim, mas no `std::map` esse é o nome, então preferi seguir o modelo de "pares". `SuperPair` é cada um dos valores com as suas keys, individuais, sim, um `SuperPair` num `SuperMap` pode ter keys diferentes do que outro `SuperPair`. Se quiser ser direto, você pode fazer exatamente igual faria com um `std::map`: pegar e usar o `operator[]` e definir a key pro valor diretamente assim. A diferença é que você pode de fato definir uma key apenas usando `[key]` sem dar `=` a algo. Você pode também dar `[key] = valor` se quiser, como no `std::map`.*
-* *A `SuperMap` é um conjunto de `SuperPair`. Você pode iniciar com um `std::initializer_list` de `SuperPair`, iniciar com apenas um, ou adicionar manualmente cada um. Quando você usar o `operator[]` para pegar o valor de uma key, ele varrerá e retornará a primeira que achar, ou então causará `Abort` do tipo `GIVEUP` (throw).*
-
-*O SuperMap é um template que precisa de um tipo base `T`. Esse tipo base é o valor o qual as keys vão direcionar. Cada key (`SuperPair`) liga com um valor do tipo `T` num `SuperMap`.*
+*`SuperMap` é um `std::map` customizado que permite diferentes keys (tipos diferentes) para o mesmo valor.*
+*Assim como `std::map`, `SuperMap` tem seus "pairs", os `SuperPair`, responsáveis por essa parte de valor e keys. Ao contrário da biblioteca std, `SuperPair` permite os vários "tipos" de key. Vale constar que ele não diferencia `const char*` de um `char*` ou `char[]`.*
 
 ---
 
-#### Exemplos de uso:
+#### Como funciona?
+
+*`SuperPair` é bem simples, levemente diferente, mas semelhante ao `std::pair`. Cada `SuperPair` lida com um valor que você queira salvar, do tipo base do seu respectivo `SuperMap` (se houver). A forma mais direta de inicializar ele é com uma sequência de valores no seu construtor (o valor base e as keys)
+  * **Ao passar um array ou ponteiro como argumento, não esqueça de passar o tamanho logo em seguida, como `... "alfafa", 6, ...`.**
+*`SuperMap` é simples também, você pode inicializar um diretamente por um `std::initializer` de `SuperPair` que por natureza cada um recebe argumentos variáveis, então fica extremamente mais fácil, ou pode definir conforme roda o programa.*
+*Ambos são fáceis de ler e definir, mas para apagar uma entrada, devido ao grande número de possibilidades, foi definido que teria então uma função `raw()` que retorna o `std::vector` dos valores do `SuperMap` ou `SuperPair`. Somente dessa maneira você consegue apagar de verdade uma `key` do sistema.
+
+---
+
+#### A classe
 
 ```cpp
-// Uma forma de definir um padrão pra algo, no caso, esse é usado no camera.h com seus respectivos enums
-// INT() e CHARPTR() são static_cast<int>() e static_cast<char*>() respectivamente.
-// ...
-const SuperMap<double> e_double_defaults = {
-  {1.0,			INT(e_double::SCALE_X),		CHARPTR("scale_x")},
-  {1.0,			INT(e_double::SCALE_Y),		CHARPTR("scale_y")},
-  {1.0,			INT(e_double::SCALE_G),		CHARPTR("scale_g")},
-  {0.0,			INT(e_double::OFFSET_X), 	CHARPTR("offset_x")},
-  {0.0,			INT(e_double::OFFSET_Y), 	CHARPTR("offset_y")},
-  {0.0,			INT(e_double::ROTATION_RAD),	CHARPTR("rotation_rad")},
-  {0.95,		INT(e_double::SLIPPERINESS),	CHARPTR("slipperiness")},
-  {-1.0e308,		INT(e_double::LIMIT_MIN_X),	CHARPTR("limit_min_x")},
-  {-1.0e308,		INT(e_double::LIMIT_MIN_Y),	CHARPTR("limit_min_y")},
-  {1.0e308,		INT(e_double::LIMIT_MAX_X),	CHARPTR("limit_max_x")},
-  {1.0e308,		INT(e_double::LIMIT_MAX_Y),	CHARPTR("limit_max_y")}
-};
-
-class Camera {
-  struct camera_data {
-    SuperMap<double>	double_data  = camera::e_double_defaults; // você pode inicializar diretamente assim e acessar e manipular depois
-    // ...
+class data_any{
+  void* d = nullptr;
+  size_t siz = 0;
+public:
+  void set(T*, size_t);
+  void set(const T*, size_t);
+  void*& get();
+  void* get() const;
+  void unset();
+  size_t size() const;
+  bool isSet() const;
+  operator==(const data_any&) const;
+  isEq(const void*, size_t) const;
 };
 ```
+*`data_any` é a base de como é salvo qualquer coisa no programa. Com esse cara fica mais fácil controlar ponteiros, porque você com ele sabe que tamanho criou (ao contrário de um `std::shared_ptr` ou ponteiro comum). Composto internamente de um `void*` e um `size_t`, você pode alocar qualquer coisa por ele e permanecer com o tamanho (com base no tipo, então **não** há "tamanho * `sizeof()` do que você mandou", só "tamanho") passado ao gerar os dados.*
+* ***set**: cria um objeto ou array do tipo `T` com tamanho a ser definido (1 ou mais);*
+* ***get**: retorna o endereço de onde alocou;*
+* ***unset**: apaga a memória alocada;*
+* ***size**: retorna quanto de memória foi alocada (na chamada do set, dependente do tipo, por exemplo pode ser 4 `int` (4 bytes) ou 4 `char` (1 byte). Lembre-se do tipo que você gerou em primeiro lugar!);*
+* ***isSet**: retorna verdadeiro se há alguma memória alocada;*
+* ***operator==**: compara se o outro `data_any` é exatamente igual a ele em tamanho e conteúdo;*
+* ***isEq**: mesma coisa que o operator==, mas com `void*` e você passando manualmente o tamanho;*
+
 ```cpp
-SuperMap<int> mapp = { {1, const_cast<char*>("alfafa"), "fofafo"},{2, const_cast<char*>("potato")} }; // "" diretamente é const char*, que é diferente de char*, por isso é possível ter duas keys sendo texto, mas as duas em si são diferentes por uma ser const e outra não
+class SuperPair{
+  std::vector<std::pair<std::type_index, data_any>> pairs;
+  K value = K();
+public:
+  SuperPair(); // default
+  SuperPair(const K&, Args...);
+  SuperPair(const K&);
+  
+  void clear();
+  
+  void setKey(T(&)[]);
+  void setKey(T*, size_t);
+  void setKey(T&);
 
-// exemplo de acesso
-printf_s("Value contained on \"alfafa\"      : %d\n", mapp[const_cast<char*>("alfafa")]);  // mostra 1
-printf_s("Value contained on const \"fofafo\": %d\n", mapp["fofafo"]);                     // mostra 1
-printf_s("Value contained on \"potato\"      : %d\n", mapp[const_cast<char*>("potato")]);  // mostra 2
+  void delKey(T);
+  
+  void setValue(const K&);
+  const K* getValue() const;
+  K* getValue();
+  
+  const K* operator[](T&) const;
+  const K* operator[](T(&)[]) const;
+  K* operator()(T&);
+  K* operator()(T(&)[]);
+  K* operator()(T*, size_t);
+  
+  bool hasKeyVal(T(&)[]) const;
+  bool hasKeyVal(T*, size_t) const;
+  bool hasKeyVal(T&) const;
+  
+  T getKeyVal(bool&, size_t&) const;
+  
+  bool hasType(T(&)[]) const;
+  bool hasType(T*, size_t) const;
+  bool hasType(T&) const;
+  bool hasType() const;
 
-mapp[const_cast<char*>("alfafa")] = 20; // define o valor para quem const_cast<char*>("alfafa") e "fofafo" apontam para 20 por exemplo
-
-printf_s("Value contained on const \"fofafo\": %d\n", mapp["fofafo"]);                     // mostra 20
+  amIThis(SuperPair*&) const;
+};
 ```
+*`SuperPair` é, em geral, semelhante a um `std::map`. Em geral você pode acessar as coisas com `operator[]`, mas aí que muda um pouco: o `SuperPair` tem tanto o `operator[]` quanto `operator()`, e eles têm de fato propósitos diferentes. Se você quer garantir que o valor não seja alterado, use `operator[]`, mas se quiser, `operator()`. Assim fica um pouco mais fácil de controlar as coisas, mas, se quiser, use só `operator()`. Internamente um `SuperPair` contém um `std::vector` de pares de `std::type_index` e `data_any`. Dessa maneira ele pode gerar qualquer coisa e salvar o tipo num par indefinidas vezes.*
+* ***SuperPair**: O construtor dessa classe permite que você a inicialize diretamente com seu valor e várias keys, inicialize apenas com seu valor, ou apenas crie-o normalmente para depois definir tudo;*
+* ***clear**: Essa função limpa o `std::vector` interno, apagando todas as keys. Ele não apaga o valor salvo, só as keys;*
+* ***setKey**: Define ou redefine o valor de um tipo de key (por exemplo `char*`);*
+* ***delKey**: Apaga a key do tipo que mandar a ele ou que você definir dentro dos `<>`;*
+* ***setValue**: Define o valor o qual todas essas keys apontam;*
+* ***getValue()**: Pega o ponteiro para o valor desse `SuperPair`;*
+* ***operator[]**: Acessa (no modo `const`) o valor se a key passada bater com a key definida;*
+* ***operator()**: Acessa o valor se a key passada bater com a key definida (direto ponteiro);*
+* ***getKeyVal**: Retorna o valor de uma key do tipo (se definida) passando `true` para o `bool&` do argumento e o tamanho da key (se for array pode retornar maior que 1) no `size_t&`. Se não encontrar nenhuma key, retornará um valor indeterminado e dará `false` ao argumento `bool&`;*
+* ***hasType**: Retorna `true` se há uma key do tipo que deseja testar;*
+* ***amIThis**:  Retorna `true` se o ponteiro que mandou corresponde ao ponteiro dele mesmo;*
+
+```cpp
+class SuperMap {
+  std::vector<SuperPair<K>> keys;
+public:
+  SuperMap();
+  SuperMap(std::initializer_list<SuperPair<K>>);
+  SuperMap(const SuperMap&);
+  SuperMap& operator=(const SuperMap&);
+
+  void clear();
+
+  auto begin() const;
+  auto end() const;
+
+  void add(SuperPair<K>);
+
+  const K* operator[](T) const;
+  const K* operator[](T(&)[]) const;
+  K* operator()(T);
+  K* operator()(T(&)[]);
+  K* operator()(T*, size_t);
+
+  SuperPair<K>* getPair(J) const;
+  SuperPair<K>* getPair(J(&)[]) const;
+  SuperPair<K>* getPair(T*, size_t) const;
+
+  void delPair(SuperPair<K>*);
+
+  bool isThere() const;
+```
+*`SuperMap` é uma classe que basicamente contém diversos `SuperPair` do mesmo tipo, mas com quaisquer keys (podem ser definidos independentemente por causa da forma como o sistema funciona). Dessa maneira, você pode ter qualquer coisa apontando pra alguma coisa em algum lugar dentro dessa gigante classe.*
+* ***SuperMap**: O construtor dessa classe permite que você inicie loucamente com vários `SuperPair`, que cada um permite iniciar de forma totalmente customizável, ou então de forma normal sem definir nenhum valor;*
+* ***clear**: Limpa todos os `SuperPair` do `SuperMap`;*
+* ***begin**: `begin()` do `std::vector` de `SuperPair` (útil para um `for (auto& i : supermap){}`, se quiser);*
+* ***end**: `end()` do `std::vector` de `SuperPair` (útil para um `for (auto& i : supermap){}`, se quiser);*
+* ***add**: Recebe um `SuperPair` e salva-o internamente;*
+* ***operator[]**: Acessa (no modo `const`) e retorna o valor correspondente à key, se tiver algum `SuperPair` definido com ela;*
+* ***operator()**: Acessa e retorna o valor correspondente à key, se tiver algum `SuperPair` definido com ela;*
+* ***getPair**: Retorna um `SuperPair` que corresponda com a key;*
+* ***delPair**: Apaga do `std::vector` interno o ponteiro correspondente;*
+* ***isThere**: Retorna se há algum `SuperPair` com esse tipo de key;*
+
+---
+
+#### Funções assistentes
+
+* ***CHAR_INIT(a)**: Um `macro` para facilitar a criação direta de `char*` para a definição de uma das keys do `SuperPair` (ele já transforma a `string` em `string, tamanho`). Limite: 512.*
+* ***strlen_s(char(&)[])**: Uma função semelhante aos `strlen` por aí, só que pronta para receber diretamente um array (automaticamente interpreta o tamanho máximo do array por ele mesmo).*
+* ***assert_cast(const T*, const Abort::abort_level)**: Uma função simples que causa `Abort` caso o ponteiro passado pra ela não seja diferente de `nullptr`. O tipo de `Abort` pode ser definido, sendo o padrão `Abort::abort_level::GIVEUP`. Se o ponteiro não for nulo, retorna ele mesmo.*
+
+---
+
+#### Informações adicionais
+
+*Em geral você só vai usar o `SuperMap`, com talvez alguns pontos lidando com uns `SuperPair`, mas provavelmente você não vai querer encostar no `data_any`.*
+
+---
+
+#### Como usar?
+
+```cpp
+int main()
+{
+  SuperMap<int> mapp = { {1, CHAR_INIT("alfafa")}, {2, CHAR_INIT("potato"), 'p'} }; // CHAR_INIT é a própria string e seu tamanho, em sequência, o MACRO em si
+
+  // exemplo de acesso
+  printf_s("Value contained on \"alfafa\"      : %d\n", *assert_cast(mapp["alfafa"]));  // mostra 1
+  printf_s("Value contained on \"potato\"      : %d\n", *assert_cast(mapp["potato"]));  // mostra 2
+
+  *mapp("alfafa") = 20; // define o valor 20 para onde "alfafa" aponta
+
+  printf_s("Value contained on const \"alfafa\": %d\n", *assert_cast(mapp["alfafa"]));  // mostra 20
+
+  mapp.getPair("potato")->delKey<char*>(); // apaga a key char* dele, logo "potato" deixa de existir
+  mapp.delPair(mapp.getPair("alfafa")); // apaga completamente o cara que contém a key "alfafa". Não se preocupe, tem verificação de nullptr em delPair() caso ele não encontre por algum motivo
+
+  auto* ruf = mapp["alfafa"]; // tenta achar algum SuperPair com key "alfafa"
+  auto* rug = mapp["potato"]; // tenta achar algum SuperPair com key "potato"
+  auto* ruh = mapp['p'];      // tenta achar algum SuperPair com key 'p'
+
+  printf_s("Value contained on \"alfafa\"      : %s\n", ruf ? std::to_string(*ruf).c_str() : "not found"); // not found
+  printf_s("Value contained on \"potato\"      : %s\n", rug ? std::to_string(*rug).c_str() : "not found"); // not found
+  printf_s("Value contained on \'p\'           : %s\n", ruh ? std::to_string(*ruh).c_str() : "not found"); // mostra 2
+
+  mapp.clear(); // se não for usar mais, é uma boa prática deixar explícito pra limpar
+}
+```
+
+---
+
+#### Conclusão
+
+*Essas classes são extremamente versáteis dentro do programa e em diversas outras aplicações. Basicamente preparei uma base sem limites (até onde é possível no momento) para poder usar em situações adversas durante o programa. Enfim, `SuperMap` é de fato uma das classes mais interessantes do programa, junto com as outras relacionadas a ela.*

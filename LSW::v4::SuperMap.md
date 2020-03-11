@@ -140,6 +140,7 @@ public:
   void delPair(SuperPair<K>*);
 
   bool isThere() const;
+};
 ```
 *`SuperMap` é uma classe que basicamente contém diversos `SuperPair` do mesmo tipo, mas com quaisquer keys (podem ser definidos independentemente por causa da forma como o sistema funciona). Dessa maneira, você pode ter qualquer coisa apontando pra alguma coisa em algum lugar dentro dessa gigante classe.*
 * ***SuperMap**: O construtor dessa classe permite que você inicie loucamente com vários `SuperPair`, que cada um permite iniciar de forma totalmente customizável, ou então de forma normal sem definir nenhum valor;*

@@ -5,14 +5,18 @@
   - _Abort_
 ---
 
-#### O que é?
+### O que é?
+
+---
 
 *`SuperMap` é um `std::map` customizado que permite diferentes keys (tipos diferentes) para o mesmo valor.*
 *Assim como `std::map`, `SuperMap` tem seus "pairs", os `SuperPair`, responsáveis por essa parte de valor e keys. Ao contrário da biblioteca std, `SuperPair` permite os vários "tipos" de key. Vale constar que ele não diferencia `const char*` de um `char*` ou `char[]`.*
 
 ---
 
-#### Como funciona?
+### Como funciona?
+
+---
 
 *`SuperPair` é bem simples, levemente diferente, mas semelhante ao `std::pair`. Cada `SuperPair` lida com um valor que você queira salvar, do tipo base do seu respectivo `SuperMap` (se houver). A forma mais direta de inicializar ele é com uma sequência de valores no seu construtor (o valor base e as keys).*
   * **Ao passar um array ou ponteiro como argumento, não esqueça de passar o tamanho logo em seguida, como `... "alfafa", 6, ...`.**
@@ -20,7 +24,9 @@
 
 ---
 
-#### As classes
+### As classes
+
+---
 
 ```cpp
 class data_any{
@@ -46,6 +52,8 @@ public:
 * ***isSet**: retorna verdadeiro se há alguma memória alocada;*
 * ***operator==**: compara se o outro `data_any` é exatamente igual a ele em tamanho e conteúdo;*
 * ***isEq**: mesma coisa que o operator==, mas com `void*` e você passando manualmente o tamanho;*
+
+---
 
 ```cpp
 class SuperPair{
@@ -101,6 +109,8 @@ public:
 * ***hasType**: Retorna `true` se há uma key do tipo que deseja testar;*
 * ***amIThis**:  Retorna `true` se o ponteiro que mandou corresponde ao ponteiro dele mesmo;*
 
+---
+
 ```cpp
 class SuperMap {
   std::vector<SuperPair<K>> keys;
@@ -145,7 +155,9 @@ public:
 
 ---
 
-#### Funções assistentes
+### Funções assistentes
+
+---
 
 * ***CHAR_INIT(a)**: Um `macro` para facilitar a criação direta de `char*` para a definição de uma das keys do `SuperPair` (ele já transforma a `string` em `string, tamanho`). Limite: 512.*
 * ***strlen_s(char(&)[])**: Uma função semelhante aos `strlen` por aí, só que pronta para receber diretamente um array (automaticamente interpreta o tamanho máximo do array por ele mesmo).*
@@ -153,13 +165,17 @@ public:
 
 ---
 
-#### Informações adicionais
+### Informações adicionais
+
+---
 
 *Em geral você só vai usar o `SuperMap`, com talvez alguns pontos lidando com uns `SuperPair`, mas provavelmente você não vai querer encostar no `data_any`.*
 
 ---
 
-#### Como usar?
+### Como usar?
+
+---
 
 ```cpp
 int main()
@@ -191,6 +207,8 @@ int main()
 
 ---
 
-#### Conclusão
+### Conclusão
+
+---
 
 *Essas classes são extremamente versáteis dentro do programa e em diversas outras aplicações. Basicamente preparei uma base sem limites (até onde é possível no momento) para poder usar em situações adversas durante o programa. Enfim, `SuperMap` é de fato uma das classes mais interessantes do programa, junto com as outras relacionadas a ela.*

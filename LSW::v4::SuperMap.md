@@ -162,7 +162,7 @@ public:
 
 * ***CHAR_INIT(a)**: Um `macro` para facilitar a criação direta de `char*` para a definição de uma das keys do `SuperPair` (ele já transforma a `string` em `string, tamanho`). Limite: 512.*
 * ***strlen_s(char(&)[])**: Uma função semelhante aos `strlen` por aí, só que pronta para receber diretamente um array (automaticamente interpreta o tamanho máximo do array por ele mesmo).*
-* ***assert_cast(const T*, const Abort::abort_level)**: Uma função simples que causa `Abort` caso o ponteiro passado pra ela não seja diferente de `nullptr`. O tipo de `Abort` pode ser definido, sendo o padrão `Abort::abort_level::GIVEUP`. Se o ponteiro não for nulo, retorna ele mesmo.*
+* ***assert_cast(const T\*, const Abort::abort_level)**: Uma função simples que causa `Abort` caso o ponteiro passado pra ela não seja diferente de `nullptr`. O tipo de `Abort` pode ser definido, sendo o padrão `Abort::abort_level::GIVEUP`. Se o ponteiro não for nulo, retorna ele mesmo.*
 
 ---
 

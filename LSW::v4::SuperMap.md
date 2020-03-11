@@ -19,7 +19,7 @@
 ---
 
 *`SuperPair` é bem simples, levemente diferente, mas semelhante ao `std::pair`. Cada `SuperPair` lida com um valor que você queira salvar, do tipo base do seu respectivo `SuperMap` (se houver). A forma mais direta de inicializar ele é com uma sequência de valores no seu construtor (o valor base e as keys).*
-  * **Ao passar um array ou ponteiro como argumento, não esqueça de passar o tamanho logo em seguida, como `... "alfafa", 6, ...`.**
+  * ***Ao passar um array ou ponteiro como argumento, não esqueça de passar o tamanho logo em seguida, como `... "alfafa", 6, ...`.** Provavelmente se você esquecer ele vai te avisar de forma bem legal que você esqueceu disso.*
 * *`SuperMap` é simples também, você pode inicializar um diretamente por um `std::initializer` de `SuperPair` que por natureza cada um recebe argumentos variáveis, então fica extremamente mais fácil, ou pode definir conforme roda o programa.*
 
 ---

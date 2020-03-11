@@ -20,7 +20,7 @@
 
 ---
 
-#### A classe
+#### As classes
 
 ```cpp
 class data_any{

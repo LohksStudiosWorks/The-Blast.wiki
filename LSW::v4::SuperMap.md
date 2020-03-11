@@ -44,7 +44,7 @@ public:
   isEq(const void*, size_t) const;
 };
 ```
-*`data_any` é a base de como é salvo qualquer coisa no programa. Com esse cara fica mais fácil controlar ponteiros, porque você com ele sabe que tamanho criou (ao contrário de um `std::shared_ptr` ou ponteiro comum). Composto internamente de um `void*` e um `size_t`, você pode alocar qualquer coisa por ele e permanecer com o tamanho (com base no tipo, então **não** há "tamanho * `sizeof()` do que você mandou", só "tamanho") passado ao gerar os dados.*
+*`data_any` é a base de como é salvo qualquer coisa no programa. Com esse cara fica mais fácil controlar ponteiros, porque você sabe qual o tamanho do que criou (ao contrário de um `std::shared_ptr` ou ponteiro comum). Composto internamente de um `void*` e um `size_t`, você pode alocar qualquer coisa por ele e permanecer com o tamanho (com base no tipo, então **não** há "tamanho * `sizeof()` do que você mandou", só "tamanho") passado ao gerar os dados.*
 * ***set**: cria um objeto ou array do tipo `T` com tamanho a ser definido (1 ou mais);*
 * ***get**: retorna o endereço de onde alocou;*
 * ***unset**: apaga a memória alocada;*

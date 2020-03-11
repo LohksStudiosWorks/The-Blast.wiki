@@ -17,7 +17,6 @@
 *`SuperPair` é bem simples, levemente diferente, mas semelhante ao `std::pair`. Cada `SuperPair` lida com um valor que você queira salvar, do tipo base do seu respectivo `SuperMap` (se houver). A forma mais direta de inicializar ele é com uma sequência de valores no seu construtor (o valor base e as keys).*
   * **Ao passar um array ou ponteiro como argumento, não esqueça de passar o tamanho logo em seguida, como `... "alfafa", 6, ...`.**
 * *`SuperMap` é simples também, você pode inicializar um diretamente por um `std::initializer` de `SuperPair` que por natureza cada um recebe argumentos variáveis, então fica extremamente mais fácil, ou pode definir conforme roda o programa.*
-* *Ambos são fáceis de ler e definir, mas para apagar uma entrada, devido ao grande número de possibilidades, foi definido que teria então uma função `raw()` que retorna o `std::vector` dos valores do `SuperMap` ou `SuperPair`. Somente dessa maneira você consegue apagar de verdade uma `key` do sistema.
 
 ---
 
